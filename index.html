@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Leander Klein — Developer</title>
+  <meta name="description" content="Leander Klein, 22, aus Iserlohn. Multi Media Producer mit Leidenschaft für Code, Web-Entwicklung, Games und KI." />
+  <meta name="theme-color" content="#131211" />
+
+  <!-- Hinweis: Vor dem Livegang die Schrift selbst hosten (DSGVO, Google Fonts). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131211'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='15' fill='%23c8c3bc'%3Elk_%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <!-- ───────── Navigation ───────── -->
+  <header class="nav">
+    <nav class="nav__inner" aria-label="Hauptnavigation">
+      <ul class="nav__links">
+        <li><a href="#about">über&nbsp;mich</a></li>
+        <li><a href="#work">projekte</a></li>
+        <li><a href="#stack">stack</a></li>
+        <li><a href="#path">werdegang</a></li>
+        <li><a href="#contact">kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ───────── Hero ───────── -->
+    <section class="hero" id="top">
+      <div class="hero__text">
+        <h1 class="hero__name">
+          <span>Leander</span>
+          <span>Klein<span class="accent">.</span></span>
+        </h1>
+
+        <p class="hero__role">
+          <span class="prompt" aria-hidden="true">&gt;</span>
+          <span data-typer>developer</span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero__lede">
+          22, aus Iserlohn. Tagsüber Multi Media Producer bei
+          <strong>Prinz Sportlich</strong> in Dortmund, und darüber hinaus
+          baue ich Websites, Games und Tools mit KI. Ich bringe das Auge
+          aus der Medienproduktion mit in den Code.
+        </p>
+
+        <ul class="hero__links">
+          <li>
+            <a class="btn" data-link="github" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a class="btn" data-link="media" href="#" target="_blank" rel="noopener">
+              Media-Portfolio
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="portrait" data-window>
+        <div class="portrait__bar" data-window-handle aria-hidden="true" title="Ziehen zum Verschieben · Doppelklick zum Zurücksetzen">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span class="portrait__title">portrait.jpg</span>
+        </div>
+        <div class="portrait__frame">
+          <div class="placeholder" aria-hidden="true">
+            <span class="placeholder__mark">LK</span>
+          </div>
+          <img src="assets/leander/leander.jpg" alt="Porträt von Leander Klein" width="480" height="480" loading="eager" decoding="async" onerror="this.remove()" draggable="false" />
+          <span class="corner corner--tl" aria-hidden="true"></span>
+          <span class="corner corner--br" aria-hidden="true"></span>
+        </div>
+      </figure>
+
+      <a href="#about" class="scroll-hint" aria-label="Weiter nach unten">
+        <span>scroll</span>
+        <span class="scroll-hint__line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ───────── Über mich ───────── -->
+    <section class="panel" id="about" aria-labelledby="about-title">
+      <h2 class="panel__title" id="about-title"><span aria-hidden="true">whoami</span><span class="sr-only">Über mich</span></h2>
+
+      <div class="about">
+        <div class="about__copy">
+          <p class="big">
+            Ich komme aus der Medienproduktion: Schnitt, Motion, Content.
+            Irgendwann wollte ich nicht mehr nur gestalten, sondern auch
+            <span class="accent">bauen</span>.
+          </p>
+          <p>
+            Heute verbinde ich beides. Ich entwickle Websites und Games,
+            schreibe die Logik dahinter und setze KI dort ein, wo sie Arbeit
+            tatsächlich abnimmt. Mich interessiert besonders die Schnittstelle
+            zwischen Design, Code und Automatisierung.
+          </p>
+          <p>
+            Von der Medienarbeit habe ich ein Gefühl für Timing, Bewegung und
+            Details mitgenommen. Das merkt man auch im Code.
+          </p>
+        </div>
+
+        <div class="code-card" role="img" aria-label="Steckbrief als Code: 22 Jahre, wohnt in Iserlohn, arbeitet in Dortmund, aktuell Multi Media Producer bei Prinz Sportlich, Fokus Web, Games und KI.">
+          <div class="code-card__bar" aria-hidden="true">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span>leander.ts</span>
+          </div>
+<pre aria-hidden="true"><code><span class="ln">1</span><span class="k">const</span> <span class="v">leander</span> = {
+<span class="ln">2</span>  <span class="p">alter</span>:   <span class="n">22</span>,
+<span class="ln">3</span>  <span class="p">wohnort</span>: <span class="s">"Iserlohn"</span>,
+<span class="ln">4</span>  <span class="p">arbeit</span>:  <span class="s">"Dortmund"</span>,
+<span class="ln">5</span>  <span class="p">aktuell</span>: <span class="s">"Multi Media Producer"</span>,
+<span class="ln">6</span>  <span class="p">bei</span>:     <span class="s">"Prinz Sportlich"</span>,
+<span class="ln">7</span>  <span class="p">fokus</span>:   [
+<span class="ln">8</span>    <span class="s">"Web"</span>,
+<span class="ln">9</span>    <span class="s">"Games"</span>,
+<span class="ln">10</span>    <span class="s">"KI"</span>,
+<span class="ln">11</span>  ],
+<span class="ln">12</span>  <span class="p">kaffee</span>:  <span class="k">true</span>,
+<span class="ln">13</span>};</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Projekte ───────── -->
+    <section class="panel" id="work" aria-labelledby="work-title">
+      <h2 class="panel__title" id="work-title"><span aria-hidden="true">ls ~/projekte</span><span class="sr-only">Projekte</span></h2>
+      <p class="panel__lede">Dinge, die ich gebaut habe oder gerade baue.</p>
+
+      <ul class="projects">
+        <!-- Roblox-Game -->
+        <li class="project">
+          <div class="project__thumb">
+            <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">RBX</span></div>
+            <img src="assets/projekte/roblox.jpg" alt="Thumbnail von AWP 1v1: zwei Roblox-Figuren im Sniper-Duell" loading="lazy" onerror="this.remove()" />
+          </div>
+          <div class="project__body">
+            <div class="project__head">
+              <h3>AWP 1v1</h3>
+              <span class="badge">roblox</span>
+            </div>
+            <p>Sniper-Duelle eins gegen eins auf Roblox. Matches, Waffen, Bewegung und HUD sind eigene Server- und Client-Logik in Luau, entwickelt mit Rojo.</p>
+            <ul class="tags"><li>luau</li><li>rojo</li><li>roblox studio</li></ul>
+            <div class="project__links">
+              <a class="btn btn--sm" data-link="roblox" data-optional href="#" target="_blank" rel="noopener">spielen ↗</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Kunden-Website -->
+        <li class="project">
+          <div class="project__thumb">
+            <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">WEB</span></div>
+            <img src="assets/projekte/kunde.jpg" alt="Startseite von Klein und Neumann mit leuchtendem kn-Schriftzug" loading="lazy" onerror="this.remove()" />
+          </div>
+          <div class="project__body">
+            <div class="project__head">
+              <h3>Klein und Neumann</h3>
+              <span class="badge">kundenprojekt</span>
+            </div>
+            <p>Neue Website für ein Büro für Kommunikationsdesign. PHP ohne Datenbank, Inhalte als JSON und ein eigener Redaktionsbereich, in dem das Büro Projekte und Fotos selbst pflegt.</p>
+            <ul class="tags"><li>php</li><li>json</li><li>cms</li></ul>
+            <div class="project__links">
+              <a class="btn btn--sm" data-link="kunde" data-optional href="#" target="_blank" rel="noopener">website ↗</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Ich bin Christ -->
+        <li class="project">
+          <div class="project__thumb">
+            <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">IBC</span></div>
+            <img src="assets/projekte/ich-bin-christ.jpg" alt="Shop-Startseite von ICH BIN CHRIST mit Model im Shirt" loading="lazy" onerror="this.remove()" />
+          </div>
+          <div class="project__body">
+            <div class="project__head">
+              <h3>Ich bin Christ</h3>
+              <span class="badge">kundenprojekt</span>
+            </div>
+            <p>Shop und Drop-Seiten für das Label ICH BIN CHRIST, als Shopify-Theme. Für die Limited Edition fliegt das Shirt wie das alte DVD-Logo über den Bildschirm.</p>
+            <ul class="tags"><li>shopify</li><li>liquid</li><li>javascript</li></ul>
+            <div class="project__links">
+              <a class="btn btn--sm" data-link="ichbinchrist" data-optional href="#" target="_blank" rel="noopener">website ↗</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Klein (eigene macOS-App) -->
+        <li class="project">
+          <div class="project__thumb" data-video>
+            <video src="assets/projekte/klein.mp4" poster="assets/projekte/klein-poster.jpg" muted loop playsinline preload="none" aria-label="Promo-Video der App Klein"></video>
+            <button class="video-toggle" type="button" aria-label="Video abspielen">
+              <span class="video-toggle__chip"><span class="video-toggle__icon" aria-hidden="true"></span><span class="video-toggle__label">video · 0:44</span></span>
+            </button>
+          </div>
+          <div class="project__body">
+            <div class="project__head">
+              <h3>Klein</h3>
+              <span class="badge">eigene app</span>
+            </div>
+            <p>Meine eigene macOS-App, damit Aufgaben im Team nicht mehr verloren gehen: Projekte als Liste oder Board, Kalender und ein interner Chat mit Channels und Direktnachrichten. Alles synchronisiert live, Updates kommen per Klick.</p>
+            <ul class="tags"><li>swiftui</li><li>supabase</li><li>macos</li></ul>
+            <div class="project__links">
+              <a class="btn btn--sm" data-link="klein" data-optional href="#" target="_blank" rel="noopener">mehr ↗</a>
+            </div>
+          </div>
+        </li>
+
+        <!-- Videospiel -->
+        <li class="project project--wip">
+          <div class="project__thumb">
+            <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">CR</span></div>
+            <img src="assets/projekte/cinder_videospiel.png" alt="Szene aus Cinder Ridge: der Feuerwachturm im Wald" loading="lazy" onerror="this.remove()" />
+          </div>
+          <div class="project__body">
+            <div class="project__head">
+              <h3>Cinder Ridge</h3>
+              <span class="badge badge--wip"><span class="dot" aria-hidden="true"></span>in arbeit</span>
+            </div>
+            <p>Mein eigenes Spiel: ein gemütliches Sandbox-Spiel in Godot. Du bist Feuerwache auf einem Aussichtsturm in den Bergen Oregons, richtest deinen Lookout ein, hältst Ausschau nach Rauch und stößt auf kleine Kleinstadt-Mysterien. Kein Druck, kein Scheitern.</p>
+            <ul class="tags"><li>godot</li><li>gdscript</li><li>game design</li></ul>
+            <div class="project__links">
+              <a class="btn btn--sm" data-link="videospiel" data-optional href="#" target="_blank" rel="noopener">devlog ↗</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ───────── Stack ───────── -->
+    <!-- TODO: Liste an deinen echten Stack anpassen -->
+    <section class="panel" id="stack" aria-labelledby="stack-title">
+      <h2 class="panel__title" id="stack-title"><span aria-hidden="true">cat ~/stack.md</span><span class="sr-only">Stack</span></h2>
+
+      <div class="stack">
+        <article class="stack__group">
+          <h3><span class="accent">#</span> web</h3>
+          <ul>
+            <li>HTML &amp; CSS</li>
+            <li>JavaScript</li>
+            <li>TypeScript</li>
+            <li>React / Next.js</li>
+          </ul>
+        </article>
+        <article class="stack__group">
+          <h3><span class="accent">#</span> games</h3>
+          <ul>
+            <li>Roblox Studio</li>
+            <li>Luau</li>
+            <li>Game Design</li>
+          </ul>
+        </article>
+        <article class="stack__group">
+          <h3><span class="accent">#</span> ki</h3>
+          <ul>
+            <li>LLM-APIs</li>
+            <li>Prompt Engineering</li>
+            <li>Agents &amp; Automationen</li>
+            <li>AI-Coding-Workflows</li>
+          </ul>
+        </article>
+        <article class="stack__group">
+          <h3><span class="accent">#</span> kreativ</h3>
+          <ul>
+            <li>Premiere Pro</li>
+            <li>After Effects</li>
+            <li>Figma</li>
+            <li>Motion Design</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── Werdegang ───────── -->
+    <section class="panel" id="path" aria-labelledby="path-title">
+      <h2 class="panel__title" id="path-title"><span aria-hidden="true">cat ~/werdegang.md</span><span class="sr-only">Werdegang</span></h2>
+
+      <ol class="timeline">
+        <li>
+          <span class="timeline__when">heute</span>
+          <div>
+            <h3>Multi Media Producer</h3>
+            <p class="muted">Prinz Sportlich · Dortmund</p>
+            <p>Content, Schnitt und Motion für eine Sportmarke. Hier habe ich gelernt, für echte Zielgruppen und echte Deadlines zu produzieren.</p>
+          </div>
+        </li>
+        <li>
+          <span class="timeline__when">parallel</span>
+          <div>
+            <h3>Development, Games &amp; KI</h3>
+            <p class="muted">eigene Projekte &amp; Kunden</p>
+            <p>Websites, Roblox-Games und mein eigenes Videospiel. Ich lerne durch Bauen, vom Prototyp bis zum Release.</p>
+          </div>
+        </li>
+      </ol>
+
+      <a class="media-card" data-link="media" href="#" target="_blank" rel="noopener">
+        <span class="media-card__label">die andere hälfte</span>
+        <span class="media-card__title">Meine Arbeit als Multi Media Producer</span>
+        <span class="media-card__cta">zum Media-Portfolio <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
+    <!-- ───────── Kontakt ───────── -->
+    <section class="panel contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="panel__title" id="contact-title"><span aria-hidden="true">./kontakt.sh</span><span class="sr-only">Kontakt</span></h2>
+
+      <p class="contact__title">
+        Lass uns etwas<br />bauen<span class="accent">.</span>
+      </p>
+      <p class="contact__lede">Am schnellsten erreichst du mich über LinkedIn.</p>
+
+      <ul class="contact__links">
+        <li><a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a></li>
+        <li><a class="btn" data-link="github" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub</a></li>
+        <li><a class="btn" data-link="media" href="#" target="_blank" rel="noopener">Media-Portfolio <span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span data-year>2026</span> Leander Klein</span>
+  </footer>
+
+  <script src="js/background.js?v=4" defer></script>
+  <script src="js/main.js?v=6" defer></script>
+</body>
+</html>
