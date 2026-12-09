@@ -7,12 +7,11 @@
   <meta name="description" content="Leander Klein, 22, aus Iserlohn. Multi Media Producer mit Leidenschaft für Code, Web-Entwicklung, Games und KI." />
   <meta name="theme-color" content="#131211" />
 
-  <!-- Hinweis: Vor dem Livegang die Schrift selbst hosten (DSGVO, Google Fonts). -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,400..600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=7" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131211'/%3E%3Ctext x='5' y='22' font-family='monospace' font-weight='700' font-size='15' fill='%23c8c3bc'%3Elk_%3C/text%3E%3C/svg%3E" />
 </head>
 <body>
@@ -20,7 +19,7 @@
 
   <a class="skip" href="#main">Zum Inhalt springen</a>
 
-  <!-- ───────── Navigation ───────── -->
+  <!-- Navigation -->
   <header class="nav">
     <nav class="nav__inner" aria-label="Hauptnavigation">
       <ul class="nav__links">
@@ -34,7 +33,7 @@
   </header>
 
   <main id="main">
-    <!-- ───────── Hero ───────── -->
+    <!-- Hero -->
     <section class="hero" id="top">
       <div class="hero__text">
         <h1 class="hero__name">
@@ -97,7 +96,7 @@
       </a>
     </section>
 
-    <!-- ───────── Über mich ───────── -->
+    <!-- Über mich -->
     <section class="panel" id="about" aria-labelledby="about-title">
       <h2 class="panel__title" id="about-title"><span aria-hidden="true">whoami</span><span class="sr-only">Über mich</span></h2>
 
@@ -120,35 +119,40 @@
           </p>
         </div>
 
-        <div class="code-card" role="img" aria-label="Steckbrief als Code: 22 Jahre, wohnt in Iserlohn, arbeitet in Dortmund, aktuell Multi Media Producer bei Prinz Sportlich, Fokus Web, Games und KI.">
+        <div class="code-card" role="img" aria-label="Steckbrief als Python-Klasse: Leander, 22, wohnt in Iserlohn, arbeitet in Dortmund als Multi Media Producer bei Prinz Sportlich, Fokus Web, Games und KI.">
           <div class="code-card__bar" aria-hidden="true">
             <span class="lights"><i></i><i></i><i></i></span>
-            <span>leander.ts</span>
+            <span class="code-card__tab"><span class="code-card__lang">py</span>leander.py</span>
           </div>
-<pre aria-hidden="true"><code><span class="ln">1</span><span class="k">const</span> <span class="v">leander</span> = {
-<span class="ln">2</span>  <span class="p">alter</span>:   <span class="n">22</span>,
-<span class="ln">3</span>  <span class="p">wohnort</span>: <span class="s">"Iserlohn"</span>,
-<span class="ln">4</span>  <span class="p">arbeit</span>:  <span class="s">"Dortmund"</span>,
-<span class="ln">5</span>  <span class="p">aktuell</span>: <span class="s">"Multi Media Producer"</span>,
-<span class="ln">6</span>  <span class="p">bei</span>:     <span class="s">"Prinz Sportlich"</span>,
-<span class="ln">7</span>  <span class="p">fokus</span>:   [
-<span class="ln">8</span>    <span class="s">"Web"</span>,
-<span class="ln">9</span>    <span class="s">"Games"</span>,
-<span class="ln">10</span>    <span class="s">"KI"</span>,
-<span class="ln">11</span>  ],
-<span class="ln">12</span>  <span class="p">kaffee</span>:  <span class="k">true</span>,
-<span class="ln">13</span>};</code></pre>
+<pre aria-hidden="true"><code><span class="ln">1</span><span class="ctl">from</span> <span class="var">dataclasses</span> <span class="ctl">import</span> <span class="fn">dataclass</span>
+<span class="ln">2</span>
+<span class="ln">3</span>
+<span class="ln">4</span><span class="fn">@dataclass</span>
+<span class="ln">5</span><span class="kw">class</span> <span class="cls">Leander</span>(<span class="cls">Developer</span>):
+<span class="ln">6</span>    <span class="var">alter</span>: <span class="cls">int</span> = <span class="num">22</span>
+<span class="ln">7</span>    <span class="var">wohnort</span>: <span class="cls">str</span> = <span class="str">"Iserlohn"</span>
+<span class="ln">8</span>    <span class="var">arbeit</span>: <span class="cls">str</span> = <span class="str">"Dortmund"</span>
+<span class="ln">9</span>    <span class="var">job</span>: <span class="cls">str</span> = <span class="str">"Multi Media Producer"</span>
+<span class="ln">10</span>    <span class="var">firma</span>: <span class="cls">str</span> = <span class="str">"Prinz Sportlich"</span>
+<span class="ln">11</span>    <span class="var">fokus</span>: <span class="cls">tuple</span> = (<span class="str">"Web"</span>, <span class="str">"Games"</span>, <span class="str">"KI"</span>)
+<span class="ln">12</span>    <span class="var">kaffee</span>: <span class="cls">bool</span> = <span class="kw">True</span>
+<span class="ln">13</span>
+<span class="ln">14</span>    <span class="kw">def</span> <span class="fn">baue</span>(<span class="var">self</span>, <span class="var">idee</span>: <span class="cls">str</span>) -&gt; <span class="cls">Projekt</span>:
+<span class="ln">15</span>        <span class="ctl">return</span> <span class="cls">Projekt</span>(<span class="var">idee</span>, <span class="var">mit_ki</span>=<span class="kw">True</span>)</code></pre>
+          <div class="code-card__status" aria-hidden="true">
+            <span>main</span>
+            <span>Python 3.12 · UTF-8 · LF</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ───────── Projekte ───────── -->
+    <!-- Projekte -->
     <section class="panel" id="work" aria-labelledby="work-title">
       <h2 class="panel__title" id="work-title"><span aria-hidden="true">ls ~/projekte</span><span class="sr-only">Projekte</span></h2>
       <p class="panel__lede">Dinge, die ich gebaut habe oder gerade baue.</p>
 
       <ul class="projects">
-        <!-- Roblox-Game -->
         <li class="project">
           <div class="project__thumb">
             <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">RBX</span></div>
@@ -167,7 +171,6 @@
           </div>
         </li>
 
-        <!-- Kunden-Website -->
         <li class="project">
           <div class="project__thumb">
             <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">WEB</span></div>
@@ -186,7 +189,6 @@
           </div>
         </li>
 
-        <!-- Ich bin Christ -->
         <li class="project">
           <div class="project__thumb">
             <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">IBC</span></div>
@@ -205,7 +207,6 @@
           </div>
         </li>
 
-        <!-- Klein (eigene macOS-App) -->
         <li class="project">
           <div class="project__thumb" data-video>
             <video src="assets/projekte/klein.mp4" poster="assets/projekte/klein-poster.jpg" muted loop playsinline preload="none" aria-label="Promo-Video der App Klein"></video>
@@ -226,7 +227,6 @@
           </div>
         </li>
 
-        <!-- Videospiel -->
         <li class="project project--wip">
           <div class="project__thumb">
             <div class="placeholder" aria-hidden="true"><span class="placeholder__mark">CR</span></div>
@@ -247,8 +247,7 @@
       </ul>
     </section>
 
-    <!-- ───────── Stack ───────── -->
-    <!-- TODO: Liste an deinen echten Stack anpassen -->
+    <!-- Stack -->
     <section class="panel" id="stack" aria-labelledby="stack-title">
       <h2 class="panel__title" id="stack-title"><span aria-hidden="true">cat ~/stack.md</span><span class="sr-only">Stack</span></h2>
 
@@ -291,7 +290,7 @@
       </div>
     </section>
 
-    <!-- ───────── Werdegang ───────── -->
+    <!-- Werdegang -->
     <section class="panel" id="path" aria-labelledby="path-title">
       <h2 class="panel__title" id="path-title"><span aria-hidden="true">cat ~/werdegang.md</span><span class="sr-only">Werdegang</span></h2>
 
@@ -321,7 +320,7 @@
       </a>
     </section>
 
-    <!-- ───────── Kontakt ───────── -->
+    <!-- Kontakt -->
     <section class="panel contact" id="contact" aria-labelledby="contact-title">
       <h2 class="panel__title" id="contact-title"><span aria-hidden="true">./kontakt.sh</span><span class="sr-only">Kontakt</span></h2>
 
@@ -338,11 +337,12 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
     <span>© <span data-year>2026</span> Leander Klein</span>
   </footer>
 
-  <script src="js/background.js?v=4" defer></script>
-  <script src="js/main.js?v=6" defer></script>
+  <script src="js/background.js?v=5" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>

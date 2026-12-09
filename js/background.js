@@ -1,11 +1,4 @@
-/* ==========================================================================
-   ASCII-Feld
-   Ein langsam fließendes Interferenzmuster aus Zeichen. Die Maus "erhitzt"
-   die Zeichen in ihrer Nähe (heller), ein Klick schickt eine Welle los.
-   - Zeiger folgt mit einer kritisch gedämpften Feder (kein Nachschwingen)
-   - 30 fps, pausiert im Hintergrund-Tab
-   - prefers-reduced-motion: ein einziges statisches Bild
-   ========================================================================== */
+/* ASCII-Hintergrund */
 (() => {
   const canvas = document.getElementById("field");
   if (!canvas) return;
@@ -13,38 +6,38 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Einstellungen ---------- */
+  /* Einstellungen */
   const CHARS = " .·:-=+*#%";
   const BG = "#131211";
   const COLORS = [
-    "rgba(237, 232, 226, 0.08)",  // leise
-    "rgba(237, 232, 226, 0.17)",  // dichter
-    "rgba(237, 232, 226, 0.34)",  // heller (Nähe Zeiger)
-    "rgba(237, 232, 226, 0.55)",  // am hellsten
+    "rgba(237, 232, 226, 0.08)",
+    "rgba(237, 232, 226, 0.17)",
+    "rgba(237, 232, 226, 0.34)",
+    "rgba(237, 232, 226, 0.55)",
   ];
   const FONT_SIZE = 13;
   const CELL_W = 13;
   const CELL_H = 20;
   const FPS = 30;
   const POINTER_RADIUS = 190;
-  const RIPPLE_SPEED = 620;   // px/s
-  const RIPPLE_LIFE = 1.7;    // s
-  const RIPPLE_WIDTH = 46;    // px
-  const SPRING_RESPONSE = 0.35; // s, kritisch gedämpft
+  const RIPPLE_SPEED = 620;
+  const RIPPLE_LIFE = 1.7;
+  const RIPPLE_WIDTH = 46;
+  const SPRING_RESPONSE = 0.35;
 
-  /* ---------- Zustand ---------- */
+  /* Zustand */
   let width = 0, height = 0, dpr = 1, cols = 0, rows = 0;
   let bucketX = [], bucketY = [], bucketC = [], bucketN = [];
 
   const pointer = {
-    x: 0, y: 0, vx: 0, vy: 0,   // dargestellte Position + Geschwindigkeit
-    tx: 0, ty: 0,               // Ziel (echter Zeiger)
+    x: 0, y: 0, vx: 0, vy: 0,
+    tx: 0, ty: 0,
     strength: 0, targetStrength: 0,
     seen: false,
   };
   const ripples = [];
 
-  /* ---------- Größe ---------- */
+  /* Größe */
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = window.innerWidth;
@@ -64,19 +57,18 @@
     if (reduceMotion) draw(8);
   }
 
-  /* ---------- Feld ---------- */
-  // Drei ineinander verschobene Sinuswellen: billig, aber organisch.
+  /* Feld */
   function field(cx, cy, t) {
     const nx = cx * 0.075;
     const ny = cy * 0.11;
     const a = Math.sin(nx + t * 0.32 + Math.sin(ny * 0.7 + t * 0.21) * 1.6);
     const b = Math.sin(ny * 1.15 - t * 0.27 + Math.sin(nx * 0.55 - t * 0.17) * 1.3);
     const c = Math.sin((nx * 0.6 + ny * 0.8) * 0.7 + t * 0.12);
-    const v = (a + b + c + 3) / 6; // 0..1
-    return v * v;                  // Kontrast: mehr Leere, klarere Bänder
+    const v = (a + b + c + 3) / 6;
+    return v * v;
   }
 
-  /* ---------- Zeichnen ---------- */
+  /* Zeichnen */
   function draw(t) {
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, width, height);
@@ -93,7 +85,6 @@
         const x = col * CELL_W + CELL_W * 0.5;
         let v = field(col, row, t);
 
-        // Zeiger
         let heat = 0;
         if (ps > 0.001) {
           const dx = x - px, dy = y - py;
@@ -104,7 +95,6 @@
           }
         }
 
-        // Wellen
         for (let i = 0; i < ripples.length; i++) {
           const rp = ripples[i];
           const dx = x - rp.x, dy = y - rp.y;
@@ -142,10 +132,9 @@
     }
   }
 
-  /* ---------- Physik ---------- */
+  /* Physik */
   const omega = (2 * Math.PI) / SPRING_RESPONSE;
   function step(dt) {
-    // Kritisch gedämpfte Feder je Achse: folgt dem Zeiger weich, ohne Überschwingen
     const ax = omega * omega * (pointer.tx - pointer.x) - 2 * omega * pointer.vx;
     const ay = omega * omega * (pointer.ty - pointer.y) - 2 * omega * pointer.vy;
     pointer.vx += ax * dt; pointer.vy += ay * dt;
@@ -162,7 +151,7 @@
     }
   }
 
-  /* ---------- Schleife ---------- */
+  /* Schleife */
   let last = 0, acc = 0, time = 0, rafId = 0;
   const frame = 1 / FPS;
 
@@ -179,12 +168,11 @@
     draw(time);
   }
 
-  /* ---------- Eingabe ---------- */
+  /* Eingabe */
   function onMove(e) {
     pointer.tx = e.clientX;
     pointer.ty = e.clientY;
     if (!pointer.seen) {
-      // Erster Kontakt: dort anfangen, nicht von (0,0) hereinfliegen
       pointer.x = pointer.tx; pointer.y = pointer.ty;
       pointer.seen = true;
     }
@@ -197,7 +185,7 @@
     ripples.push({ x: e.clientX, y: e.clientY, age: 0, r: 0, a: 1.1 });
   }
 
-  /* ---------- Start ---------- */
+  /* Start */
   resize();
   let resizeTimer;
   window.addEventListener("resize", () => {
@@ -219,7 +207,6 @@
     rafId = requestAnimationFrame(loop);
   };
 
-  // Auf die Schrift warten, damit die Zeichen gleich richtig aussehen
   if (document.fonts && document.fonts.load) {
     Promise.race([
       document.fonts.load(`500 ${FONT_SIZE}px "JetBrains Mono"`),

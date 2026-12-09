@@ -1,10 +1,5 @@
-/* ==========================================================================
-   Leander Klein — Developer Portfolio
-   Design-Tokens oben, danach Layout und Komponenten in Seitenreihenfolge.
-   ========================================================================== */
-
+/* Variablen */
 :root {
-  /* Farbe: warmes Graphit statt Schwarz, Orange als einziger Akzent */
   --bg: #131211;
   --panel: #171614;
   --bg-raised: #1d1b19;
@@ -17,36 +12,35 @@
   --text-muted: #9b948b;
   --text-dim: #6a645c;
 
-  /* Akzent: helles, ruhiges Grau. Nichts soll laut herausstechen. */
   --accent: #c8c3bc;
   --accent-line: #5a5650;
 
-  /* Syntax-Farben für die Code-Karte: nur Graustufen */
-  --syn-key: #7f7972;
-  --syn-str: #c8c3bc;
-  --syn-num: #c8c3bc;
-  --syn-prop: #ede8e2;
-  --syn-var: #ffffff;
+  --syn-text: #d4d4d4;
+  --syn-keyword: #569cd6;
+  --syn-control: #c586c0;
+  --syn-type: #4ec9b0;
+  --syn-function: #dcdcaa;
+  --syn-variable: #9cdcfe;
+  --syn-string: #ce9178;
+  --syn-number: #b5cea8;
+  --syn-line: #6e7681;
 
-  /* Typo */
   --font: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Raster */
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --max: 72rem;
   --pad: clamp(1.25rem, 3vw, 2.25rem);
   --radius: 10px;
   --radius-sm: 6px;
-  --hard: 3px;                     /* Versatz der harten Schatten */
+  --hard: 3px;
 
-  /* Bewegung: ruhig, keine Überschwinger */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   color-scheme: dark;
 }
 
-/* ---------- Reset ---------- */
+/* Reset */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
@@ -88,7 +82,7 @@ ul, ol { list-style: none; padding: 0; }
 .accent { color: var(--accent); }
 .muted { color: var(--text-muted); }
 
-/* ---------- Hintergrund ---------- */
+/* Hintergrund */
 #field {
   position: fixed;
   inset: 0;
@@ -98,7 +92,7 @@ ul, ol { list-style: none; padding: 0; }
   pointer-events: none;
 }
 
-/* ---------- Navigation: zentriert, transluzentes Material ---------- */
+/* Navigation */
 .nav {
   position: fixed;
   inset: 0 0 auto 0;
@@ -106,7 +100,7 @@ ul, ol { list-style: none; padding: 0; }
   display: flex;
   justify-content: center;
   padding: 0.85rem var(--gutter);
-  pointer-events: none;            /* nur die Pille selbst ist klickbar */
+  pointer-events: none;
 }
 .nav__inner {
   pointer-events: auto;
@@ -141,7 +135,7 @@ body.is-scrolled .nav__inner {
 .nav__links a:active { transform: scale(0.96); }
 .nav__links a.is-active { color: var(--text); background: rgb(255 255 255 / 0.06); }
 
-/* ---------- Layout ---------- */
+/* Layout */
 main { position: relative; }
 .hero, .footer {
   max-width: var(--max);
@@ -149,7 +143,7 @@ main { position: relative; }
   padding-inline: var(--gutter);
 }
 
-/* ---------- Hero ---------- */
+/* Hero */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -167,8 +161,8 @@ main { position: relative; }
   font-size: clamp(3.25rem, 9.5vw, 8rem);
   font-weight: 800;
   line-height: 0.92;
-  letter-spacing: -0.065em;      /* Mono wirkt groß sehr luftig: kräftig enger */
-  margin-left: -0.06em;          /* optischer Randausgleich */
+  letter-spacing: -0.065em;
+  margin-left: -0.06em;
 }
 .hero__name > span { display: block; }
 
@@ -206,7 +200,7 @@ main { position: relative; }
   gap: 0.9rem;
 }
 
-/* ---------- Buttons: harter Versatz-Schatten, drückt sich beim Klick hinein ---------- */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -247,7 +241,7 @@ main { position: relative; }
 .btn .arrow { transition: transform 220ms var(--ease-out); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 
-/* ---------- Porträt ---------- */
+/* Porträt */
 .portrait {
   position: relative;
   justify-self: end;
@@ -275,7 +269,7 @@ main { position: relative; }
 }
 .lights i:first-child { background: var(--accent); }
 
-/* ---------- Porträt-Fenster: verschiebbar wie unter macOS ---------- */
+/* Porträt-Fenster */
 .portrait {
   z-index: 1;
   border-radius: var(--radius);
@@ -289,7 +283,7 @@ main { position: relative; }
 .portrait__bar {
   position: relative;
   cursor: grab;
-  touch-action: none;          /* Ziehen statt Scrollen auf Touch-Geräten */
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -301,7 +295,6 @@ main { position: relative; }
   color: var(--text-muted);
   pointer-events: none;
 }
-/* Wie bei macOS: Ampel grau, solange das Fenster nicht aktiv ist */
 .portrait .lights i { transition: background 120ms ease-out; }
 .portrait:hover .lights i:nth-child(1),
 .portrait.is-dragging .lights i:nth-child(1) { background: #ff5f57; }
@@ -328,7 +321,7 @@ main { position: relative; }
   object-fit: cover;
 }
 
-/* Platzhalter für fehlende Bilder (Porträt + Projekte) */
+/* Platzhalter */
 .placeholder {
   position: absolute;
   inset: 0;
@@ -380,7 +373,7 @@ main { position: relative; }
   background: var(--line-strong);
 }
 
-/* ---------- Panels: Titel sitzt als Terminal-Befehl im Rahmen ---------- */
+/* Panels */
 .panel {
   position: relative;
   width: min(var(--max), 100% - 2 * var(--gutter));
@@ -411,10 +404,10 @@ main { position: relative; }
   margin-bottom: 1.5rem;
 }
 
-/* ---------- Über mich ---------- */
+/* Über mich */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: start;
 }
@@ -436,27 +429,53 @@ main { position: relative; }
   background: var(--bg-sunken);
   border: 1px solid var(--line-strong);
   border-top: 0;
-  border-radius: 0 0 var(--radius) var(--radius);
   font-family: var(--font);
   font-size: 0.8125rem;
   line-height: 1.8;
-  color: var(--text-muted);
+  color: var(--syn-text);
+  tab-size: 4;
 }
 .code-card .ln {
   display: inline-block;
   width: 2rem;
   padding-right: 0.9rem;
   text-align: right;
-  color: var(--text-dim);
+  color: var(--syn-line);
   user-select: none;
 }
-.code-card .k { color: var(--syn-key); }
-.code-card .s { color: var(--syn-str); }
-.code-card .n { color: var(--syn-num); }
-.code-card .p { color: var(--syn-prop); }
-.code-card .v { color: var(--syn-var); font-weight: 600; }
+.code-card .kw { color: var(--syn-keyword); }
+.code-card .ctl { color: var(--syn-control); }
+.code-card .cls { color: var(--syn-type); }
+.code-card .fn { color: var(--syn-function); }
+.code-card .var { color: var(--syn-variable); }
+.code-card .str { color: var(--syn-string); }
+.code-card .num { color: var(--syn-number); }
 
-/* ---------- Projekte ---------- */
+.code-card__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+}
+.code-card__lang {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--syn-function);
+}
+.code-card__status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.3rem 0.9rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line-strong);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-size: 0.625rem;
+  color: var(--text-dim);
+}
+
+/* Projekte */
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -503,7 +522,7 @@ main { position: relative; }
 }
 .project:hover .project__thumb .placeholder__mark { -webkit-text-stroke-color: var(--accent); }
 
-/* Video im Projekt-Vorschaubild */
+/* Projekt-Video */
 .project__thumb video {
   position: absolute;
   inset: 0;
@@ -539,7 +558,6 @@ main { position: relative; }
   transition: transform 100ms ease-out;
 }
 .video-toggle:active .video-toggle__chip { transform: scale(0.96); }
-/* Dreieck = abspielen, zwei Balken = pause */
 .video-toggle__icon {
   width: 0; height: 0;
   border-left: 7px solid currentColor;
@@ -561,7 +579,6 @@ main { position: relative; }
   padding: 0 0.35rem;
   min-width: 0;
 }
-/* Aktuelles Projekt: breite Karte über die ganze Zeile */
 .project--wip {
   grid-column: 1 / -1;
   grid-template-rows: none;
@@ -633,7 +650,7 @@ main { position: relative; }
   background: var(--accent);
 }
 
-/* ---------- Stack ---------- */
+/* Stack */
 .stack {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -668,7 +685,7 @@ main { position: relative; }
 .stack__group li:hover { color: var(--text); transform: translateX(3px); }
 .stack__group li:hover::before { background: var(--accent); width: 8px; }
 
-/* ---------- Werdegang ---------- */
+/* Werdegang */
 .timeline li {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
@@ -714,7 +731,7 @@ main { position: relative; }
 .media-card__cta span { display: inline-block; transition: transform 250ms var(--ease-out); }
 .media-card:hover .media-card__cta span { transform: translate(3px, -3px); }
 
-/* ---------- Kontakt ---------- */
+/* Kontakt */
 .contact { margin-bottom: clamp(3rem, 8vw, 5rem); }
 .contact__title {
   margin-top: 0.5rem;
@@ -731,7 +748,7 @@ main { position: relative; }
   gap: 0.9rem;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .footer {
   display: flex;
   justify-content: space-between;
@@ -743,10 +760,10 @@ main { position: relative; }
   color: var(--text-muted);
 }
 
-/* ---------- Bewegung: keine Einblendungen, nur der blinkende Cursor ---------- */
+/* Animation */
 @keyframes blink { 50% { opacity: 0; } }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media (max-width: 1000px) {
   .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about { grid-template-columns: 1fr; }
@@ -780,7 +797,7 @@ main { position: relative; }
   .panel { box-shadow: 4px 4px 0 var(--shadow-hard); }
 }
 
-/* ---------- Barrierefreiheit ---------- */
+/* Barrierefreiheit */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
