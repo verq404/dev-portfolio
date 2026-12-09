@@ -2,7 +2,7 @@
 const LINKS = {
   github: "https://github.com/DEIN-USERNAME",
   linkedin: "https://www.linkedin.com/in/DEIN-PROFIL",
-  media: "https://DEINE-MEDIA-PORTFOLIO-SEITE.de",
+  media: "https://portfolio-leanderklein-seven.vercel.app/",
 
   roblox: "",
   kunde: "",
